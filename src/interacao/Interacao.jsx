@@ -203,7 +203,7 @@ function CampoArmadilha({ valor, aoMudar }) {
   );
 }
 
-const DEPOIMENTO_VAZIO = { nome: "", funcao: "", unidade: "", texto: "", autorizacao: false };
+const DEPOIMENTO_VAZIO = { nome: "", funcao: "", unidade: "", texto: "", menor: false, autorizacao: false };
 
 function FormDepoimento() {
   const [dados, setDados] = useState(DEPOIMENTO_VAZIO);
@@ -249,7 +249,8 @@ function FormDepoimento() {
         <ul>
           <li>A coordenação lê cada depoimento antes de publicar na página Vozes.</li>
           <li>Não cite nomes de crianças.</li>
-          <li>Você escolhe como o seu nome aparece.</li>
+          <li>Você escolhe como o seu nome aparece. De quem tem menos de 18 anos, publicamos só o primeiro nome.</li>
+          <li>Veja como cuidamos dos dados na página <a href="#privacidade">Privacidade</a>.</li>
         </ul>
       </div>
 
@@ -290,6 +291,10 @@ function FormDepoimento() {
               De 30 a 1.200 caracteres. Até agora: {dados.texto.length}.
             </p>
           </div>
+          <label className="part-check">
+            <input type="checkbox" checked={dados.menor} onChange={mudar("menor")} />
+            <span>Tenho menos de 18 anos. Publiquem só o meu primeiro nome.</span>
+          </label>
           <label className="part-check">
             <input type="checkbox" required checked={dados.autorizacao} onChange={mudar("autorizacao")} />
             <span>Autorizo a publicação deste depoimento no site do Projeto Asa Verde, com o nome e a relação informados.</span>
@@ -344,6 +349,7 @@ function FormPesquisa() {
       <div className="part-intro">
         <h2>Pesquisa de percepção</h2>
         <p>Quatro perguntas rápidas sobre o que você percebeu nas escolas. As respostas são anônimas e ajudam a avaliar o projeto e a planejar 2027.</p>
+        <p>Veja como cuidamos dos dados na página <a href="#privacidade">Privacidade</a>.</p>
       </div>
 
       {estado === "enviada" || estado === "respondida" ? (

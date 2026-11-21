@@ -36,12 +36,12 @@ export const CONFIG = {
   relatorio2026: "/relatorios/relatorio-asa-verde-2026.pdf",
 };
 
-// Logotipos exibidos no rodapé do curso e no certificado.
+// Instituições citadas por nome no rodapé do curso e no certificado.
 export const PARCEIROS = [
-  { src: "/logos/mppb.webp", nome: "Ministério Público da Paraíba" },
-  { src: "/logos/santarita.webp", nome: "Prefeitura Municipal de Santa Rita" },
-  { src: "/logos/semma.webp", nome: "Secretaria Municipal de Meio Ambiente de Santa Rita" },
-  { src: "/logos/ifpb.webp", nome: "IFPB – Campus Santa Rita" },
-  { src: "/logos/cooremm.webp", nome: "COOREMM – Cooperativa de Trabalho dos Catadores e Catadoras de Reciclagem de Marcos Moura" },
+  { nome: "Ministério Público da Paraíba" },
+  { nome: "Prefeitura Municipal de Santa Rita" },
+  { nome: "Secretaria Municipal de Meio Ambiente de Santa Rita" },
+  { nome: "IFPB – Campus Santa Rita" },
+  { nome: "COOREMM – Cooperativa de Trabalho dos Catadores e Catadoras de Reciclagem de Marcos Moura", curto: "COOREMM" },
 ];
 

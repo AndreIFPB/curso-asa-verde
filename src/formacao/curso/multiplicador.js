@@ -6,7 +6,7 @@ export const MULTIPLICADOR = {
   publico: "Estagiários das equipes nas unidades",
   descricao:
     "Como chegar à escola, conduzir palestras, oficinas, gincanas, campanhas e plantios, adaptar cada atividade à idade das turmas e registrar tudo com qualidade.",
-  foto: { src: "/img/edu-oficina.webp", w: 1280, h: 720, alt: "Turma reunida com estagiários do Asa Verde diante de um painel sobre energia" },
+  foto: { src: "/img/galeria/2026/26-0879-g.webp", w: 960, h: 1280, alt: "Estagiária e criança desenhando o ciclo da água no quadro" },
   horas: 40,
   licoes: [
     {
@@ -532,7 +532,7 @@ export const MULTIPLICADOR = {
         {
           t: "fotos",
           itens: [
-            { src: "/img/arb-plantio.webp", w: 1200, h: 1600, alt: "Estudantes plantando uma muda no pátio da escola", legenda: "Plantio no pátio, com os estudantes em todas as etapas." },
+            { src: "/img/galeria/2026/26-0022-g.webp", w: 960, h: 1280, alt: "Estudante plantando uma muda no pátio da escola", legenda: "Plantio no pátio, feito pelos próprios estudantes." },
             { src: "/img/arb-corredor.webp", w: 1200, h: 1600, alt: "Mobilização do Corredor Verde em rua de Tibiri II", legenda: "Mobilização porta a porta do Corredor Verde, em Tibiri II." },
           ],
         },

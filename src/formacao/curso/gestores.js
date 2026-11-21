@@ -399,7 +399,7 @@ export const DIRECAO = {
   publico: "Diretores e gestores das escolas e CIEIs",
   descricao:
     "O que o Asa Verde oferece à unidade, o que o projeto precisa da gestão escolar e como acompanhar os resultados ao longo do ciclo.",
-  foto: { src: "/img/gal-555.webp", w: 1400, h: 788, alt: "Turma diante da fachada da EMEF Jaime Lacet" },
+  foto: { src: "/img/acp-carlosarnobio.webp", w: 1400, h: 1050, alt: "Visita da Promotora de Justiça à EMEF Prof. Carlos Arnóbio Maroja Di Pace" },
   horas: 4,
   licoes: [
     {

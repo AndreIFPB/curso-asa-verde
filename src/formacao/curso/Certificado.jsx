@@ -124,9 +124,7 @@ export default function Certificado({ conta, ir, onSair, moduloId }) {
 
             <ul className="fm-folha-parc" aria-label="Instituições do projeto">
               {PARCEIROS.map((p) => (
-                <li key={p.src}>
-                  <img src={p.src} alt={p.nome} />
-                </li>
+                <li key={p.nome}>{p.curto || p.nome}</li>
               ))}
             </ul>
           </div>

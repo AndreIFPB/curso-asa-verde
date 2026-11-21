@@ -85,7 +85,7 @@ export const EIXOS = [
       "Valorização dos alimentos",
     ],
     fotos: [
-      { src: "/img/edu-oficina.webp", w: 1280, h: 720, alt: "Turma reunida com estagiários do Asa Verde diante de um painel sobre energia", legenda: "Encerramento de uma sequência sobre energia, com o painel produzido pela turma" },
+      { src: "/img/galeria/2026/26-0879-g.webp", w: 960, h: 1280, alt: "Estagiária e criança desenhando o ciclo da água no quadro", legenda: "Ciclo da água desenhado no quadro, na EMEIF Tiradentes" },
       { src: "/img/edu-biomas.webp", w: 1054, h: 1302, alt: "Maquete de bioma produzida por estudantes em oficina", legenda: "Maquete de biomas feita em oficina" },
     ],
   },
@@ -131,7 +131,7 @@ export const EIXOS = [
         "Na Semana do Meio Ambiente, estagiários e equipe da SEMMA percorreram a Av. Assis Chateaubriand, em Tibiri II, dialogando com os moradores sobre a arborização urbana e obtendo autorização para o plantio em frente às residências. A implantação foi acompanhada em setembro.",
     },
     fotos: [
-      { src: "/img/arb-plantio.webp", w: 1200, h: 1600, alt: "Estudantes plantando uma muda no pátio da escola", legenda: "Plantio de muda no pátio da escola, com a primeira rega feita pelos estudantes" },
+      { src: "/img/galeria/2026/26-0022-g.webp", w: 960, h: 1280, alt: "Estudante plantando uma muda no pátio da escola", legenda: "Plantio de muda no pátio da EMEF e EJA Aníbal Limeira" },
       { src: "/img/arb-corredor.webp", w: 1200, h: 1600, alt: "Mobilização do Corredor Verde em rua de Tibiri II", legenda: "Mobilização porta a porta do Corredor Verde, em Tibiri II" },
     ],
   },
@@ -160,8 +160,8 @@ export const EIXOS = [
       ["Doação de mudas no Dia da Árvore", "CIEI Heitel Santiago"],
     ],
     fotos: [
-      { src: "/img/mob-ginasio.webp", w: 1600, h: 1200, alt: "Estudantes e estagiários reunidos no ginásio após a gincana ambiental", legenda: "Gincana Ambiental no ginásio da EMEF e EJA Aníbal Limeira" },
-      { src: "/img/mob-cabobranco.webp", w: 1600, h: 900, alt: "Turma em aula de campo na Estação Cabo Branco", legenda: "Aula de campo na Estação Cabo Branco, em João Pessoa" },
+      { src: "/img/galeria/2026/26-0682-g.webp", w: 960, h: 1280, alt: "Amarelinha sobre resíduos recicláveis montada no chão da sala", legenda: "Amarelinha da coleta seletiva na EMEIF e EJA Padre João Félix Medeiros" },
+      { src: "/img/galeria/2026/26-0739-g.webp", w: 720, h: 1280, alt: "Crianças em jogo sobre reciclagem num tapete com as cores da coleta seletiva", legenda: "Jogo da coleta seletiva no CIEI Elias Herckmans" },
     ],
   },
   {
@@ -180,8 +180,7 @@ export const EIXOS = [
     ],
     fotos: [
       { src: "/img/com-radio.webp", w: 675, h: 1200, alt: "Estagiária do Asa Verde em entrevista na Rádio 100.5 FM", legenda: "Rádio 100.5 FM, 17 de agosto" },
-      { src: "/img/com-tv.webp", w: 900, h: 1200, alt: "Reportagem da TV Cabo Branco em escola atendida pelo projeto", legenda: "TV Cabo Branco, 21 de agosto" },
-      { src: "/img/com-desfile.webp", w: 900, h: 1200, alt: "Estudantes no desfile cívico de 7 de Setembro com faixa sobre árvores", legenda: "Desfile cívico de 7 de Setembro" },
+      { src: "/img/gal-1108.webp", w: 1400, h: 1050, alt: "Estagiários com cartazes do Projeto Asa Verde", legenda: "Estagiários com os cartazes produzidos na escola" },
     ],
   },
 ];
@@ -293,23 +292,14 @@ export const MESES = [
 ];
 
 export const GALERIA = [
-  { src: "/img/gal-ciranda.webp", w: 1600, h: 922, alt: "Ciranda de crianças e estagiários no pátio", legenda: "Ciranda no pátio de um centro de educação infantil" },
   { src: "/img/gal-874.webp", w: 790, h: 1400, alt: "Crianças plantando mudas na grama", legenda: "Plantio de mudas com luvas, na educação infantil" },
-  { src: "/img/gal-20.webp", w: 1400, h: 1050, alt: "Estudantes e estagiários reunidos ao ar livre após plantio", legenda: "Turma e equipe reunidas após o plantio" },
   { src: "/img/gal-826.webp", w: 1050, h: 1400, alt: "Crianças plantando uma muda florida", legenda: "Muda florida pronta para o plantio" },
-  { src: "/img/gal-597.webp", w: 1400, h: 788, alt: "Turma exibindo trabalhos de educação ambiental em sala decorada", legenda: "Trabalhos da turma ao fim de uma sequência temática" },
   { src: "/img/gal-1108.webp", w: 1400, h: 1050, alt: "Estagiários com cartazes do Projeto Asa Verde", legenda: "Equipe de estagiários com os cartazes da escola" },
-  { src: "/img/inf-tiradentes.webp", w: 1050, h: 1400, alt: "Estagiária conversando com crianças da educação infantil ao ar livre", legenda: "Roda de conversa ao ar livre" },
-  { src: "/img/gal-267.webp", w: 1400, h: 1050, alt: "Turma reunida em sala de aula com estagiários", legenda: "Turma do ensino fundamental com a equipe" },
-  { src: "/img/gal-797.webp", w: 1050, h: 1400, alt: "Crianças da educação infantil desenhando em atividade", legenda: "Atividade de desenho na educação infantil" },
   { src: "/img/maos-terra.webp", w: 1600, h: 1200, alt: "Mãos de criança segurando terra para o plantio", legenda: "Terra nas mãos, antes do plantio" },
   { src: "/img/gal-811.webp", w: 1050, h: 1400, alt: "Atividade com crianças em área coberta da escola", legenda: "Palestra em área coberta da escola" },
-  { src: "/img/gal-555.webp", w: 1400, h: 788, alt: "Turma diante da fachada da EMEF Jaime Lacet", legenda: "Turma diante da EMEF Jaime Lacet" },
   { src: "/img/gal-904.webp", w: 1050, h: 1400, alt: "Brincadeira com bambolês na educação infantil", legenda: "Brincadeira com bambolês" },
-  { src: "/img/gal-168.webp", w: 1050, h: 1400, alt: "Palestra em sala decorada com bandeirinhas", legenda: "Palestra em sala decorada para o São João" },
   { src: "/img/inf-patio.webp", w: 1600, h: 1204, alt: "Crianças e estagiária em atividade no pátio", legenda: "Atividade sensorial no pátio" },
   { src: "/img/gal-365.webp", w: 960, h: 1280, alt: "Estagiárias conduzindo atividade em sala de aula", legenda: "Estagiárias conduzindo a aula" },
-  { src: "/img/gal-503.webp", w: 1280, h: 720, alt: "Exposição de trabalhos de estudantes com estagiários", legenda: "Exposição do Dia da Árvore" },
 ];
 
 export const RELATORIOS = [
@@ -352,13 +342,13 @@ export const RELATORIOS = [
 ];
 export const PARCEIROS = {
   realizacao: [
-    { nome: "Ministério Público da Paraíba", logo: "/logos/mppb.webp", w: 499, h: 185 },
-    { nome: "Prefeitura Municipal de Santa Rita", logo: "/logos/santarita.webp", w: 307, h: 240 },
-    { nome: "Secretaria Municipal de Meio Ambiente de Santa Rita (SEMMA)", logo: "/logos/semma.webp", w: 465, h: 240 },
-    { nome: "Instituto Federal da Paraíba – Campus Santa Rita", logo: "/logos/ifpb.webp", w: 170, h: 240 },
+    { nome: "Ministério Público da Paraíba" },
+    { nome: "Prefeitura Municipal de Santa Rita" },
+    { nome: "Secretaria Municipal de Meio Ambiente de Santa Rita (SEMMA)" },
+    { nome: "Instituto Federal da Paraíba – Campus Santa Rita" },
   ],
   apoio: [
-    { nome: "Cooperativa de Trabalho dos Catadores e Catadoras de Reciclagem de Marcos Moura (COREMM)", logo: "/logos/cooremm.webp", w: 491, h: 240 },
+    { nome: "Cooperativa de Trabalho dos Catadores e Catadoras de Reciclagem de Marcos Moura (COREMM)" },
   ],
 };
 

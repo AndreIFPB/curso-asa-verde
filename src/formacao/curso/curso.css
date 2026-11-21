@@ -929,10 +929,9 @@ html:has(.fm) {
   gap: 1.2rem clamp(1.6rem, 4vw, 3.4rem);
 }
 
-.fm-rodape-parc img {
-  width: auto;
-  height: 3.1rem;
-  object-fit: contain;
+.fm-rodape-parc li {
+  max-width: 19em;
+  font: 600 0.92rem/1.3 var(--display);
 }
 
 .fm-rodape-base {
@@ -3480,10 +3479,10 @@ html:has(.fm) {
   border-top: 1px solid var(--rule-2);
 }
 
-.fm-folha-parc img {
-  width: auto;
-  height: 3.1cqw;
-  object-fit: contain;
+.fm-folha-parc li {
+  flex: 1 1 0;
+  font: 600 1.15cqw/1.3 var(--display);
+  text-align: center;
 }
 
 .fm-folha--verso {

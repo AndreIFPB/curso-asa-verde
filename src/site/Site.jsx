@@ -4,6 +4,7 @@ import { AreaEstagiario, Cabecalho, Inicio } from "./Portal.jsx";
 import PhotoSpread from "./PhotoSpread.jsx";
 import { ACERVO } from "./galeria.js";
 import { DepoimentosPublicados, PaginaUtil, Participe } from "../interacao/Interacao.jsx";
+import { Privacidade } from "../interacao/Privacidade.jsx";
 import { PAGINAS_AVALIADAS } from "../interacao/servicos.js";
 import {
   LINKS,
@@ -127,9 +128,7 @@ function Realizacao() {
           <h2>Realização</h2>
           <ul>
             {PARCEIROS.realizacao.map((p) => (
-              <li key={p.nome}>
-                <img src={p.logo} width={p.w} height={p.h} alt={p.nome} loading="lazy" />
-              </li>
+              <li key={p.nome} className="real-nome">{p.nome}</li>
             ))}
           </ul>
         </div>
@@ -137,9 +136,7 @@ function Realizacao() {
           <h2>Apoio</h2>
           <ul>
             {PARCEIROS.apoio.map((p) => (
-              <li key={p.nome}>
-                <img src={p.logo} width={p.w} height={p.h} alt={p.nome} loading="lazy" />
-              </li>
+              <li key={p.nome} className="real-nome">{p.nome}</li>
             ))}
           </ul>
         </div>
@@ -473,7 +470,7 @@ function Eixos() {
 
       <div className="infantil" id="infantil">
         <div className="wrap infantil-in">
-          <Foto className="infantil-foto" f={{ src: "/img/inf-abraco.webp", w: 1050, h: 1400, alt: "Duas crianças se abraçando durante atividade em centro de educação infantil", legenda: "Centro de educação infantil, segundo semestre de 2026" }} />
+          <Foto className="infantil-foto" f={{ src: "/img/galeria/2026/26-0737-g.webp", w: 720, h: 1280, alt: "Crianças da educação infantil e estagiária procurando elementos da natureza no pátio", legenda: "Caça aos elementos da natureza no CIEI Elias Herckmans, 2026" }} />
           <div className="infantil-txt">
             <p className="eixo-run eixo-run--claro">
               <span>Novidade de 2026</span>
@@ -1061,6 +1058,9 @@ function Rodape({ onFormacao }) {
                 <a href="#participe">Participe: depoimentos e pesquisa</a>
               </li>
               <li>
+                <a href="#privacidade">Privacidade e uso de dados</a>
+              </li>
+              <li>
                 <a href="/formacao" onClick={onFormacao}>
                   Formação dos multiplicadores
                 </a>
@@ -1099,7 +1099,7 @@ function Rodape({ onFormacao }) {
 
 const chapters = { projeto: Projeto, numeros: Numeros, eixos: Eixos, territorio: Territorio,
   tempo: Tempo, vozes: Vozes, galeria: Galeria, imprensa: Imprensa, relatorios: Relatorios, equipe: Equipe, estagiario: AreaEstagiario,
-  participe: Participe };
+  participe: Participe, privacidade: Privacidade };
 const fieldSections = new Set([...EIXOS.map(e => e.id), "infantil"]);
 
 function subscribeHash(update) {
@@ -1116,6 +1116,7 @@ export default function Site({ navigate }) {
   const page = fieldSections.has(hash) ? "eixos" : hash;
   const Chapter = Object.hasOwn(chapters, page) ? chapters[page] : null;
   const title = page === "estagiario" ? "Área do estagiário" : page === "participe" ? "Participe"
+    : page === "privacidade" ? "Privacidade"
     : CAPITULOS.find(c => c.id === page)?.nome || "Quem faz o Asa Verde";
   const content = useRef(null);
 

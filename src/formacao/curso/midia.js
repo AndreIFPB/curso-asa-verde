@@ -53,8 +53,8 @@ export const MIDIA = {
         {
           t: "fotos",
           itens: [
-            { src: "/img/com-tv.webp", w: 900, h: 1200, alt: "Reportagem da TV Cabo Branco em escola atendida pelo projeto", legenda: "TV Cabo Branco na caminhada ecológica da EMEF Jaime Lacet, 21 de agosto." },
-            { src: "/img/com-desfile.webp", w: 900, h: 1200, alt: "Estudantes no desfile cívico de 7 de Setembro com faixa sobre árvores", legenda: "Desfile cívico de 7 de Setembro com tema ambiental." },
+            { src: "/img/com-radio.webp", w: 675, h: 1200, alt: "Estagiária do Asa Verde em entrevista na Rádio 100.5 FM", legenda: "Estagiárias do projeto na Rádio 100.5 FM, 17 de agosto." },
+            { src: "/img/gal-1108.webp", w: 1400, h: 1050, alt: "Estagiários com cartazes do Projeto Asa Verde", legenda: "Cartazes produzidos na escola também viram conteúdo para as redes." },
           ],
         },
         {
@@ -136,7 +136,7 @@ export const MIDIA = {
           t: "fotos",
           itens: [
             { src: "/img/gal-874.webp", w: 790, h: 1400, alt: "Crianças plantando mudas na grama", legenda: "Processo: mãos e ação, sem rostos em primeiro plano." },
-            { src: "/img/gal-ciranda.webp", w: 1600, h: 922, alt: "Ciranda de crianças e estagiários no pátio", legenda: "Ambiente: a atividade inteira em um plano aberto." },
+            { src: "/img/galeria/2026/26-0823-g.webp", w: 720, h: 1280, alt: "Crianças brincando com bambolês no pátio de um centro de educação infantil", legenda: "Ambiente: a atividade inteira em um plano aberto." },
           ],
         },
         {

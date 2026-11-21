@@ -93,7 +93,7 @@ const coverPhotos = [
     legenda: "Marcas de mãos formam um painel coletivo durante a atividade de pintura.",
     label: "Pintura coletiva",
   },
-  { ...GALERIA.find(photo => photo.src === "/img/gal-ciranda.webp"), label: "Ciranda no pátio" },
+  { ...GALERIA.find(photo => photo.src === "/img/maos-terra.webp"), label: "Terra nas mãos" },
   { ...EIXOS.find(axis => axis.id === "arborizacao").fotos[0], label: "Plantio na escola" },
 ];
 

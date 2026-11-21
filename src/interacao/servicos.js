@@ -10,7 +10,6 @@
  * (arquivo firestore.rules) validam cada campo e impedem leituras indevidas.
  */
 import { CAPITULOS } from "../site/data.js";
-import { ACERVO } from "../site/galeria.js";
 
 // A configuração web do Firebase é pública por natureza; a proteção está nas regras do Firestore.
 const CONFIG = {
@@ -35,8 +34,27 @@ export const FUNCOES = [
   "Comunidade",
 ];
 
-export const UNIDADES_LISTA = [...new Set(ACERVO.map(f => f.unidade).filter(Boolean))]
-  .sort((a, b) => a.localeCompare(b, "pt-BR"));
+// Unidades atendidas em 2025 e 2026. A lista é fixa para não depender das fotos publicadas na galeria.
+export const UNIDADES_LISTA = [
+  "CIEI Elias Herckmans",
+  "CIEI Heitel Santiago",
+  "CIEI Lourdes Serejo",
+  "CIEI Maria Carmelita Maroja Pedroza",
+  "CIEI Nenzinha Ribeiro",
+  "CIEI Severina da Silva Santos (Dona Silva)",
+  "EMEF e EJA Aníbal Limeira",
+  "EMEF e EJA Monsenhor Rafael de Barros",
+  "EMEF Emília Cavalcante de Morais Neta",
+  "EMEF Estevão José Carneiro da Cunha",
+  "EMEF Índio Piragibe",
+  "EMEF Odilon Ribeiro Coutinho",
+  "EMEF Prof. Carlos Arnóbio Maroja Di Pace",
+  "EMEIF Cívico-Militar Capitão Tomaz Panta",
+  "EMEIF e EJA Dr. Antônio Pereira de Almeida",
+  "EMEIF e EJA Jaime Lacet",
+  "EMEIF e EJA Padre João Félix Medeiros",
+  "EMEIF Tiradentes",
+];
 
 // Os valores precisam bater com as listas aceitas nas regras do Firestore.
 export const PERGUNTAS = [
@@ -152,11 +170,13 @@ export function marcar(chave, valor = true) {
 
 /* ── Ações do público ─────────────────────────────────────────────────── */
 
-export async function enviarDepoimento({ nome, funcao, unidade, texto }) {
+export async function enviarDepoimento({ nome, funcao, unidade, texto, menor }) {
   await sessaoDoVisitante();
   const { m, db } = await banco();
+  // De quem tem menos de 18 anos, guardamos e publicamos só o primeiro nome.
+  const nomeLimpo = nome.trim().replace(/\s+/g, " ");
   const dados = {
-    nome: nome.trim(),
+    nome: menor ? nomeLimpo.split(" ")[0] : nomeLimpo,
     funcao,
     texto: texto.trim(),
     autorizacao: true,

@@ -139,10 +139,13 @@
 .pg .viewer-controls { white-space: nowrap; }
 html:has(.photo-viewer[open]) { overflow: hidden; }
 .pg .real { background: #fff; }
-.pg .real-in { justify-content: space-between; padding-block: 2rem; }
+.pg .real-in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 1.8rem clamp(2rem, 5vw, 5rem); padding-block: 2rem; }
 .pg .real-g { display: block; }
 .pg .real-g h2 { writing-mode: horizontal-tb; transform: none; border: 0; padding: 0; font: 650 1.1rem/1.4 var(--display); color: var(--ink); margin-bottom: .8rem; }
-.pg .real-g img { filter: none; opacity: 1; height: 3.15rem; }
+.pg .real-g ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); align-items: start; gap: 1rem 1.6rem; }
+.pg .real-nome { max-width: none; font-size: 1rem; }
+@media (max-width: 900px) { .pg .real-in { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pg .real-g ul { grid-template-columns: 1fr; gap: .7rem; } }
 .pg .rod-support { margin-top: 1rem; }
 @media (prefers-reduced-motion:no-preference) {
   .pg .photo-tile img { transition: transform .45s ease; }
@@ -153,7 +156,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .pg .edition-heading { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   .pg .annual-grid { grid-template-columns: 1fr; }
   .pg .annual-book { grid-template-columns: minmax(90px, 19%) 1fr; }
-  .pg .real-g img { max-width: 24vw; object-fit: contain; }
 }
 @media (max-width: 700px) {
   .pg { --topo: 4rem; }
@@ -192,5 +194,4 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 380px) {
   .pg .training svg { display: none; }
   .pg .brand { gap: .2rem; }
-  .pg .real-g img { height: 2.5rem; }
 }

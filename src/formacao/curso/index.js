@@ -21,7 +21,7 @@ export const COMUNIDADE = {
   descricao:
     "Para familiares, estudantes, professores de outras escolas, pesquisadores e demais interessados. Você faz as lições do núcleo comum, conhece o Asa Verde por dentro e recebe um certificado de conclusão.",
   horas: CONFIG.horasComunidade,
-  foto: { src: "/img/gal-ciranda.webp", w: 1600, h: 922, alt: "Ciranda de crianças e estagiários no pátio" },
+  foto: { src: "/img/maos-terra.webp", w: 1600, h: 1200, alt: "Mãos de criança segurando terra para o plantio" },
 };
 
 // Dados de exibição do perfil da pessoa (trilha de função ou percurso aberto).

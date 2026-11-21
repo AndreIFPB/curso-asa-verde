@@ -100,9 +100,9 @@ function Entrada({ onEntrar, onSite }) {
           </div>
         </div>
         <div className="fm-hero-fotos" aria-hidden="true">
-          <img src="/img/inf-abraco.webp" width="1050" height="1400" alt="" />
-          <img src="/img/edu-oficina.webp" width="1280" height="720" alt="" />
-          <img src="/img/arb-plantio.webp" width="1200" height="1600" alt="" />
+          <img src="/img/galeria/2026/26-0737-g.webp" width="720" height="1280" alt="" />
+          <img src="/img/galeria/2026/26-0879-g.webp" width="960" height="1280" alt="" />
+          <img src="/img/galeria/2026/26-0022-g.webp" width="960" height="1280" alt="" />
           <img src="/img/com-radio.webp" width="675" height="1200" alt="" />
         </div>
         <div className="fm-shell">

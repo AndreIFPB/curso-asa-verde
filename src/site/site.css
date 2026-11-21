@@ -396,17 +396,13 @@ html:has(.pg) {
   gap: clamp(22px, 3vw, 44px);
 }
 
-.pg .real-g img {
-  height: 2.9rem;
-  width: auto;
-  filter: grayscale(1) contrast(1.05);
-  opacity: 0.82;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.pg .real-g li:hover img {
-  filter: none;
-  opacity: 1;
+.pg .real-nome {
+  max-width: 19em;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--tinta);
 }
 
 @media (max-width: 640px) {
@@ -421,8 +417,10 @@ html:has(.pg) {
     border-left: 0;
     padding-left: 0;
   }
-  .pg .real-g img {
-    height: 40px;
+  .pg .real-g ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }
 

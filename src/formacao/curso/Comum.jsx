@@ -61,9 +61,7 @@ export function Rodape({ texto }) {
           <p>Realização e parceria</p>
           <ul aria-label="Instituições do projeto">
             {PARCEIROS.map((p) => (
-              <li key={p.src}>
-                <img src={p.src} alt={p.nome} title={p.nome} />
-              </li>
+              <li key={p.nome}>{p.nome}</li>
             ))}
           </ul>
         </div>

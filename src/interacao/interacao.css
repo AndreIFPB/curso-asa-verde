@@ -90,6 +90,20 @@
 .pg .pq-opcao input:focus-visible + span { outline: 3px solid var(--forest); outline-offset: 2px; }
 .pg .pq-unidade { margin-top: .4rem; max-width: 30rem; }
 
+/* ── Página Privacidade ── */
+.pg .privacidade .ab-tit { max-width: 18ch; }
+.pg .priv-txt { max-width: 46rem; color: var(--ink); font: 400 1.05rem/1.6 var(--display); }
+.pg .priv-txt h3 { margin-top: 1.4rem; font: 650 1.1rem/1.35 var(--display); }
+.pg .priv-txt h3:first-child { margin-top: 0; }
+.pg .priv-txt p { margin-top: .5rem; }
+.pg .priv-txt p:first-child { margin-top: 0; }
+.pg .priv-txt ul { display: grid; gap: .7rem; padding-left: 1.2rem; list-style: disc; }
+.pg .priv-txt li::marker { color: var(--forest); }
+.pg .priv-txt a { color: var(--forest); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.pg .priv-txt a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+.pg .priv-data { color: var(--muted); font-size: .92rem; }
+.pg .part-intro a, .pg .part-check a { color: var(--forest); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
 @media (max-width: 760px) {
   .pg .part-home-corpo { grid-template-columns: 1fr; }
   .pg .dep-cab { grid-template-columns: 1fr; }

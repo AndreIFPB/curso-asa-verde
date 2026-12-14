@@ -2,7 +2,7 @@ import { LINKS } from "../site/data.js";
 
 // Canal para pedidos de acesso, correção ou remoção de dados.
 const CONTATO = { rotulo: "mensagem direta no Instagram @projetoasaverde", href: LINKS.instagram };
-const ATUALIZADO = "21 de novembro de 2026";
+const ATUALIZADO = "13 de dezembro de 2026";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -44,6 +44,14 @@ export function Privacidade() {
             As respostas e, se quiser, um comentário e a unidade a que você está ligado. Não pedimos nome. Os resultados aparecem só
             somados, nos relatórios do projeto.
           </p>
+          <h3>Inscrição na seleção de estagiários</h3>
+          <p>
+            Quem se inscreve na seleção entra com a conta institucional de aluno do IFPB e informa nome completo, matrícula, curso e
+            ano, data de nascimento (critério de desempate), bairro (usado só para mostrar primeiro as unidades mais próximas), a função
+            pretendida e as unidades em ordem de preferência. Esses dados servem apenas ao processo seletivo: são vistos pela coordenação
+            do projeto, responsável pela seleção, e o resultado oficial é publicado pelo IFPB nos termos do edital. Na página, cada
+            candidato vê somente a própria inscrição e o próprio resultado.
+          </p>
         </Bloco>
 
         <Bloco titulo="Identificação anônima e visitas">
@@ -63,7 +71,7 @@ export function Privacidade() {
         <Bloco titulo="Onde os dados ficam">
           <ul>
             <li>
-              Depoimentos, avaliações das páginas e respostas da pesquisa ficam no Google Firebase, em servidores em São Paulo, com acesso
+              Depoimentos, avaliações das páginas, respostas da pesquisa e inscrições da seleção ficam no Google Firebase, em servidores em São Paulo, com acesso
               restrito à coordenação do projeto.
             </li>
             <li>Os depoimentos publicados ficam no site enquanto ele estiver no ar ou até você pedir a remoção.</li>

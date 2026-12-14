@@ -114,21 +114,29 @@ let appPromessa;
 let authPromessa;
 let bancoPromessa;
 
+// Só no computador de quem desenvolve (VITE_EMULADOR=1): usa os emuladores do Firebase em vez do banco real.
+const EMULADOR = import.meta.env?.DEV && import.meta.env?.VITE_EMULADOR === "1";
+
 function app() {
-  appPromessa ??= import("firebase/app").then(({ initializeApp }) => initializeApp(CONFIG));
+  appPromessa ??= import("firebase/app").then(({ initializeApp }) => initializeApp(EMULADOR ? { ...CONFIG, projectId: "demo-site" } : CONFIG));
   return appPromessa;
 }
 
-function autenticacao() {
-  authPromessa ??= Promise.all([import("firebase/auth"), app()]).then(([m, a]) => ({
-    m,
-    auth: m.initializeAuth(a, { persistence: [m.indexedDBLocalPersistence, m.browserLocalPersistence] }),
-  }));
+export function autenticacao() {
+  authPromessa ??= Promise.all([import("firebase/auth"), app()]).then(([m, a]) => {
+    const auth = m.initializeAuth(a, { persistence: [m.indexedDBLocalPersistence, m.browserLocalPersistence] });
+    if (EMULADOR) m.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    return { m, auth };
+  });
   return authPromessa;
 }
 
-function banco() {
-  bancoPromessa ??= Promise.all([import("firebase/firestore/lite"), app()]).then(([m, a]) => ({ m, db: m.getFirestore(a) }));
+export function banco() {
+  bancoPromessa ??= Promise.all([import("firebase/firestore/lite"), app()]).then(([m, a]) => {
+    const db = m.getFirestore(a);
+    if (EMULADOR) m.connectFirestoreEmulator(db, "127.0.0.1", 8080);
+    return { m, db };
+  });
   return bancoPromessa;
 }
 

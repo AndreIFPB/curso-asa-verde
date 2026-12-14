@@ -1,0 +1,41 @@
+// Ícones da Seleção: traço único, herdando a cor do texto (mesmo desenho dos ícones do site).
+const base = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false" };
+const icone = desenho => function Icone({ size = 20, ...p }) {
+  return <svg {...base} width={size} height={size} {...p}>{desenho}</svg>;
+};
+
+export const IcBroto = icone(<><path d="M12 21v-9" /><path d="M12 12c0-4 2.5-6.5 7-7 .3 4.5-2.2 7-7 7Z" /><path d="M12 15c0-3-1.8-5-5.5-5.5-.2 3.5 1.7 5.5 5.5 5.5Z" /></>);
+export const IcCamera = icone(<><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.2" r="3.4" /></>);
+export const IcPrancheta = icone(<><rect x="5" y="4.5" width="14" height="16.5" rx="1.5" /><path d="M9 4.5V3h6v1.5" /><path d="m9 13 2 2 4-4.5" /></>);
+export const IcEscola = icone(<><path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M10 21v-5h4v5" /><path d="M12 5V2.5h3" /></>);
+export const IcCiei = icone(<><circle cx="7" cy="7" r="3" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" /><path d="m7 13.5 4 7H3l4-7Z" /><path d="M14 17.5h6M17 14.5v6" /></>);
+export const IcPino = icone(<><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z" /><circle cx="12" cy="10.5" r="2.3" /></>);
+export const IcAgenda = icone(<><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>);
+export const IcRelogio = icone(<><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>);
+export const IcCerto = icone(<path d="m5 12.5 4.5 4.5L19 7.5" />);
+export const IcCertoCirculo = icone(<><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.3 2.4 2.4 4.6-5" /></>);
+export const IcAlerta = icone(<><path d="M12 4 2.8 19.5h18.4L12 4Z" /><path d="M12 10v4.5M12 17.2v.1" /></>);
+export const IcSobe = icone(<path d="M12 19V5M6 11l6-6 6 6" />);
+export const IcDesce = icone(<path d="M12 5v14M6 13l6 6 6-6" />);
+export const IcSeta = icone(<path d="M5 12h14M13 6l6 6-6 6" />);
+export const IcMais = icone(<path d="M12 5v14M5 12h14" />);
+export const IcLixo = icone(<><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" /><path d="M10 11v5.5M14 11v5.5" /></>);
+export const IcEnviar = icone(<><path d="M21 3 10.5 13.5" /><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z" /></>);
+export const IcPessoa = icone(<><circle cx="12" cy="8" r="3.7" /><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6" /></>);
+export const IcPessoas = icone(<><circle cx="9" cy="8.5" r="3.2" /><path d="M2.5 20c.6-3.5 3-5.3 6.5-5.3s5.9 1.8 6.5 5.3" /><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M18 14.9c2 .7 3.2 2.3 3.6 5.1" /></>);
+export const IcSair = icone(<><path d="M14 4.5h4.5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H14" /><path d="M10 8l-4 4 4 4M6 12h9.5" /></>);
+export const IcCadeado = icone(<><rect x="5" y="10.5" width="14" height="10" rx="1.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></>);
+export const IcAberto = icone(<><rect x="5" y="10.5" width="14" height="10" rx="1.5" /><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7" /></>);
+export const IcBusca = icone(<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>);
+export const IcArquivo = icone(<><path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><path d="M14 3v5h4.5M8.5 13h7M8.5 16.5h7" /></>);
+export const IcSubir = icone(<><path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><path d="M12 18v-6.5M9 14l3-3 3 3" /></>);
+export const IcBaixar = icone(<><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11" /><path d="M5 19.5h14" /></>);
+export const IcImprimir = icone(<><path d="M7 9V3.5h10V9" /><rect x="3.5" y="9" width="17" height="8" rx="1.5" /><path d="M7 14.5h10V21H7z" /></>);
+export const IcMegafone = icone(<><path d="M4 10v4a1 1 0 0 0 1 1h2.5l8 4.5v-15l-8 4.5H5a1 1 0 0 0-1 1Z" /><path d="M19 9.5a4 4 0 0 1 0 5" /></>);
+export const IcCopiar = icone(<><rect x="8.5" y="8.5" width="12" height="12" rx="1.5" /><path d="M5 15.5H4.5a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V5" /></>);
+export const IcExterno = icone(<><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>);
+export const IcOlho = icone(<><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></>);
+export const IcLapis = icone(<><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19 4 20Z" /><path d="m14 6.5 3.5 3.5" /></>);
+export const IcFechar = icone(<path d="M6 6l12 12M18 6 6 18" />);
+export const IcLista = icone(<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1" />);
+export const IcCapelo = icone(<><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z" /><path d="M6.5 11.5V16c1.5 1.5 3.3 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5M21.5 9.5v5" /></>);

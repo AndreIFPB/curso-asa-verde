@@ -41,6 +41,7 @@ export function Cabecalho({ selected, onFormacao }) {
         </a>
         <nav className="main-links" aria-label="Navegação principal">
           {primaryLinks.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={selected === id ? "page" : undefined}>{name}</a>)}
+          <a href="/selecao">Seleção 2027</a>
         </nav>
         <div className="mast-tools">
           <a className="training" href="/formacao" onClick={onFormacao}><IconCap /> Curso de formação</a>
@@ -53,6 +54,7 @@ export function Cabecalho({ selected, onFormacao }) {
         <a href="#equipe">Quem faz o Asa Verde <IconArrow /></a>
         <a href="#participe">Participe <IconArrow /></a>
         <a href="#estagiario">Área do estagiário <IconCap /></a>
+        <a href="/selecao">Seleção de estagiários 2027 <IconArrow /></a>
       </nav>}
     </header>
   );

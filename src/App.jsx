@@ -9,6 +9,9 @@ const Curso = lazy(() => import("./formacao/curso/Curso.jsx"));
 const FormacaoPage = lazy(() => import("./formacao/FormacaoPage.jsx"));
 // Moderação de depoimentos e respostas do público (acesso restrito, fora do menu).
 const Moderacao = lazy(() => import("./interacao/Moderacao.jsx"));
+// Seleção de estagiários: página pública com a inscrição (/selecao) e a gestão (/selecao/gestao, acesso restrito).
+const Selecao = lazy(() => import("./selecao/Selecao.jsx"));
+const GestaoSelecao = lazy(() => import("./selecao/Gestao.jsx"));
 
 const TITULOS = {
   site: "Projeto Asa Verde | Educação ambiental nas escolas de Santa Rita – PB",
@@ -20,13 +23,15 @@ function rotaAtual() {
   const caminho = window.location.pathname.replace(/\/+$/, "") || "/";
   if (caminho === "/formacao/2026") return "formacao-2026";
   if (caminho === "/moderacao") return "moderacao";
+  if (caminho === "/selecao/gestao") return "selecao-gestao";
+  if (caminho === "/selecao" || caminho === "/inscricao") return "selecao";
   if (caminho === "/formacao" || caminho === "/treinamento" || caminho === "/curso") return "formacao";
   return "site";
 }
 
 const carregando = (
   <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf8ef", color: "#112f27", fontFamily: '"Segoe UI", Arial, sans-serif' }}>
-    Carregando a formação…
+    Carregando…
   </div>
 );
 
@@ -57,8 +62,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // O curso atual define o próprio título conforme a tela aberta.
-    if (rota !== "formacao" && rota !== "moderacao") document.title = TITULOS[rota];
+    // O curso atual, a moderação e a seleção definem o próprio título conforme a tela aberta.
+    if (TITULOS[rota] && rota !== "formacao") document.title = TITULOS[rota];
   }, [rota]);
 
   const navigate = useCallback((destino) => {
@@ -71,6 +76,8 @@ export default function App() {
   if (rota === "formacao") conteudo = <Suspense fallback={carregando}><Curso navigate={navigate} /></Suspense>;
   if (rota === "formacao-2026") conteudo = <Suspense fallback={carregando}><FormacaoPage navigate={navigate} /></Suspense>;
   if (rota === "moderacao") conteudo = <Suspense fallback={carregando}><Moderacao navigate={navigate} /></Suspense>;
+  if (rota === "selecao") conteudo = <Suspense fallback={carregando}><Selecao navigate={navigate} /></Suspense>;
+  if (rota === "selecao-gestao") conteudo = <Suspense fallback={carregando}><GestaoSelecao navigate={navigate} /></Suspense>;
 
   // A medição fica na mesma posição em todas as rotas, para não ser remontada ao navegar.
   return (

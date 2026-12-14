@@ -74,5 +74,78 @@ service cloud.firestore {
         && request.resource.data.criadoEm == request.time;
       allow read, delete: if admin();
     }
+
+    // ── Seleção de estagiários (/selecao) ────────────────────────────────
+    // A configuração (edital, prazos, unidades e vagas) é pública: é o que a página mostra.
+    // O candidato entra com a conta institucional de aluno e só lê e altera a própria
+    // inscrição, enquanto as inscrições estão abertas. Resultado, ajuste, sorteio e a
+    // lista de CRE são do perfil de gestor.
+    // A lista de gestores precisa ser igual à GESTORES de src/selecao/dados.js.
+    function gestorSelecao() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['andre.silvajp@gmail.com', 'andre.silva@ifpb.edu.br'];
+    }
+
+    function aluno() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.+@academico[.]ifpb[.]edu[.]br');
+    }
+
+    function candidato(id) {
+      return aluno() && request.auth.token.email == id && id == id.lower();
+    }
+
+    function configDaSelecao() {
+      return get(/databases/$(database)/documents/selecao_config/atual).data;
+    }
+
+    function inscricoesAbertas() {
+      return exists(/databases/$(database)/documents/selecao_config/atual)
+        && configDaSelecao().aberta == true
+        && request.time.toMillis() >= configDaSelecao().abreMs
+        && request.time.toMillis() <= configDaSelecao().fechaMs;
+    }
+
+    function inscricaoValida(id, d) {
+      return d.email == id
+        && texto(d.nome, 5, 120)
+        && d.matricula is string && d.matricula.matches('^[0-9]{6,14}$')
+        && d.curso in ['meio-ambiente', 'informatica']
+        && d.ano in [2, 3]
+        && d.nascimento is string && d.nascimento.matches('^(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && texto(d.bairro, 1, 80)
+        && ((d.curso == 'informatica' && d.funcao == 'planejamento')
+            || (d.curso == 'meio-ambiente' && d.funcao in ['ambiental', 'midia']))
+        && d.aceitaOutra is bool
+        && d.opcoes is list && d.opcoes.size() > 0 && d.opcoes.size() <= 40
+        && d.ciente == true;
+    }
+
+    function camposDaGestao() {
+      return ['situacao', 'motivo', 'sorteio', 'ajuste', 'preliminar', 'final'];
+    }
+
+    match /selecao_config/{id} {
+      allow read: if true;
+      allow write: if gestorSelecao();
+    }
+
+    match /selecao_inscricoes/{id} {
+      allow get: if gestorSelecao() || (request.auth != null && request.auth.token.email == id);
+      allow list: if gestorSelecao();
+      allow create: if gestorSelecao()
+        || (candidato(id) && inscricoesAbertas() && inscricaoValida(id, request.resource.data)
+            && !request.resource.data.keys().hasAny(camposDaGestao()));
+      allow update: if gestorSelecao()
+        || (candidato(id) && inscricoesAbertas() && inscricaoValida(id, request.resource.data)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(camposDaGestao().concat(['criadoEm'])));
+      allow delete: if gestorSelecao();
+    }
+
+    match /selecao_cre/{id} {
+      allow read, write: if gestorSelecao();
+    }
   }
 }

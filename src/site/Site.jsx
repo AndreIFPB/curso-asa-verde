@@ -1055,6 +1055,9 @@ function Rodape({ onFormacao }) {
                 </a>
               </li>
               <li>
+                <a href="/selecao">Seleção de estagiários 2027</a>
+              </li>
+              <li>
                 <a href="#participe">Participe: depoimentos e pesquisa</a>
               </li>
               <li>

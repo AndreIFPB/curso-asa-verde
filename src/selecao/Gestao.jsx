@@ -85,7 +85,7 @@ function Painel({ navigate }) {
     } catch (erro) {
       console.error(erro);
       avisar("Não foi possível ler os dados da seleção. Confira a internet e se as regras do banco foram publicadas.", "erro");
-      setDados(d => d || { salva: null, inscricoes: [], listaCre: [], falhou: true });
+      setDados(d => (d && !d.falhou ? d : { salva: null, inscricoes: [], listaCre: [], falhou: true }));
     }
   }, [avisar]);
 
@@ -100,6 +100,15 @@ function Painel({ navigate }) {
   const resultado = useMemo(() => alocar(dados?.inscricoes || [], cre, s), [dados?.inscricoes, cre, s]);
 
   if (!dados) return <p className="sel-nota">Carregando a seleção…</p>;
+  // Sem conseguir ler o banco, o painel não abre: salvar por cima do que não foi lido poderia apagar a seleção.
+  if (dados.falhou)
+    return (
+      <Vazio titulo="Não foi possível ler os dados da seleção" Icone={IcAlerta}>
+        Confira a internet e tente de novo. Se continuar, as regras do banco do site podem não ter sido publicadas.
+        <br />
+        <Botao onClick={() => { setDados(null); void carregar(); }}>Tentar de novo</Botao>
+      </Vazio>
+    );
   const { salva, inscricoes, listaCre } = dados;
   const vagas = totalDeVagas(s);
   const alocados = resultado.linhas.filter(l => l.situacao === "alocado").length;
@@ -721,7 +730,7 @@ function Papel({ tipo, s, inscricoes, previa }) {
           <p>O Instituto Federal de Educação, Ciência e Tecnologia da Paraíba – Campus Santa Rita, no uso de suas atribuições, torna público o {tipo === "final" ? "Resultado Final" : "Resultado Preliminar"} da Classificação e da Alocação dos candidatos inscritos no processo seletivo regido pelo {s.edital}, referente ao Projeto Asa Verde {s.ano}.</p>
           <h3>Discentes do Curso Técnico em Meio Ambiente: educação ambiental e mídia</h3>
           {tabelaAlocados(alocados.filter(ma))}
-          <h3>Discentes do Curso Técnico em Informática: planejamento e mídia remanescente</h3>
+          <h3>Discentes do Curso Técnico em Informática: planejamento e mídia</h3>
           {tabelaAlocados(alocados.filter(l => !ma(l)))}
           {manuais.length > 0 && <p className="sel-papel-nota">* Alocação registrada pela coordenação: {manuais.map(l => `${l.insc.nome} (${l.insc.ajuste?.nota || "vaga remanescente"})`).join("; ")}.</p>}
           <p>

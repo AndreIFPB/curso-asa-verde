@@ -123,7 +123,7 @@ export default function Selecao({ navigate }) {
                 <div className="sel-assentos" aria-hidden="true"><IcCamera size={26} /></div>
                 <h3>1 de Mídia</h3>
                 <p>Escolhe as melhores fotos, propõe publicações e registra as saídas em rádio e TV.</p>
-                <span className="sel-quem">Meio Ambiente. Se sobrar vaga, Informática</span>
+                <span className="sel-quem">Meio Ambiente. Informática também pode concorrer, conforme o edital</span>
               </article>
               <article className="sel-f-planejamento">
                 <div className="sel-assentos" aria-hidden="true"><IcPrancheta size={26} /></div>
@@ -445,7 +445,7 @@ function Inscricao({ email, selecao, previa }) {
       <div><dt>Candidato</dt><dd>{i.nome}<small>Matrícula {i.matricula} · {ROTULO_CURSO[i.curso]}, {i.ano}º ano</small></dd></div>
       <div>
         <dt>Função pretendida</dt>
-        <dd>{ROTULO_FUNCAO[i.funcao]}<small>{i.curso === "informatica" ? (i.aceitaOutra ? "Aceita vaga de mídia remanescente" : "Só planejamento") : i.aceitaOutra ? "Aceita também a outra função" : "Só esta função"}</small></dd>
+        <dd>{ROTULO_FUNCAO[i.funcao]}<small>{i.curso === "informatica" ? (i.aceitaOutra ? "Também concorre a vaga de mídia" : "Só planejamento") : i.aceitaOutra ? "Aceita também a outra função" : "Só esta função"}</small></dd>
       </div>
       <div>
         <dt>Unidades, em ordem de preferência</dt>
@@ -516,7 +516,7 @@ function Inscricao({ email, selecao, previa }) {
                 <div className="sel-funcoes">
                   <div className="sel-funcao sel-f-planejamento on"><IcPrancheta size={28} /><strong>Planejamento</strong><span>Confere as ações registradas pela equipe da unidade e fecha o relatório do mês. 1 vaga por unidade.</span></div>
                 </div>
-                <Marcar ligado={aceitaOutra} onChange={v => mudar({ aceitaOutra: v })}>Se sobrar vaga de <b>mídia</b> em alguma das minhas unidades, aceito concorrer a ela.</Marcar>
+                <Marcar ligado={aceitaOutra} onChange={v => mudar({ aceitaOutra: v })}>Também quero concorrer a vaga de <b>mídia</b> nas minhas unidades, conforme o edital.</Marcar>
               </>
             ) : (
               <>
